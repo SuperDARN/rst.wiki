@@ -5,3 +5,4 @@ Welcome to the rst wiki!
 2. [Reformating Old Format Files to New](https://github.com/SuperDARN/rst/wiki/Reformatting-Data-Files)
 3. [Converting DataMap Files to Other Self-Describing Formats](https://github.com/SuperDARN/rst/wiki/Conversion-Tools)
 4. [Using DataMap Files In IDL](https://github.com/SuperDARN/rst/wiki/Using-DataMap-Files-In-IDL)
+5. [Using the IDL DataMap Library With New Format Files](https://github.com/SuperDARN/rst/wiki/Using-The-IDL-DataMap-Library-With-New-Format-Files)
