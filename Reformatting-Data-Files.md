@@ -17,7 +17,7 @@ Obviously there is a lot of legacy data in the old format and also a lot of lega
 To convert a `dat` file to a `rawacf` file, use the utility `dattorawacf`:
 
 ```
->dattorawacf 20021219kap.dat > 20021219.kap.rawacf
+dattorawacf 20021219kap.dat > 20021219.kap.rawacf
 ```
 
 The utility reads the `dat` file specified on the command line and writes the `rawacf` file to standard output (redirected to a file using `>`).
@@ -27,7 +27,7 @@ The only command line flag is the `-vb` verbose option.
 To convert a `rawacf` file to a `dat` file, use the utility `rawacftodat`:
 
 ```
->rawacftodat 20021219.kap.rawacf > 20021219.kap.dat
+rawacftodat 20021219.kap.rawacf > 20021219.kap.dat
 ```
 
 The utility reads the `rawacf` file specified on the command line and writes the `dat` file to standard output (redirected to a file using `>`).
@@ -39,7 +39,7 @@ The `-t` command line flag sets a limit on the signal to noise ratio stored in t
 To convert a `fit` file to a `fitacf` file, use the utility `fittofitacf`:
 
 ```
->fittofitacf 20021219.kap.fit > 20021219.kap.fitacf
+fittofitacf 20021219.kap.fit > 20021219.kap.fitacf
 ```
 
 The utility reads the `fit` file specified on the command line and writes the `fitacf` file to standard output (redirected to a file using `>`).
@@ -49,7 +49,7 @@ The only command line flag is the `-vb` verbose option.
 To convert a `fitacf` file to a `fit` file, use the utility `fitacftofit`:
 
 ```
->fitacftofit 20021219.kap.fitacf > 20021219.kap.fit
+fitacftofit 20021219.kap.fitacf > 20021219.kap.fit
 ```
 
 The utility reads the `fitacf` file specified on the command line and writes the `fit` file to standard output (redirected to a file using `>`).
@@ -61,7 +61,7 @@ The only command line flag is the `-vb` verbose option.
 The `rawacf` and `fitacf` files can be viewed using the utility `dmapdump`:
 
 ```
->dmapdump 20021219.kap.fitacf
+dmapdump 20021219.kap.fitacf
 ```
 
 By default `dmapdump` only prints out the values of scalar variables, to print out all data values you must specify the `-d` option.
@@ -71,8 +71,8 @@ By default `dmapdump` only prints out the values of scalar variables, to print o
 One of the obvious issues when converting from one file format to another is to make sure that the transformation does not effect the values of the data in the file. The best way of checking this is to compare the differences between an existing file and a copy created by converting it first to the new format and then converting it back to the old. Unfortunately, due to the way fit and dat files are written it is impossible to do a byte by byte comparison. Instead, the two utilities cmpraw and cmpfit, can be used:
 
 ```
->cmpraw 20021219.kap.dat.old 20021219.kap.dat.new
->cmpfit 20021219.kap.fit.old 20021219.kap.fit.new
+cmpraw 20021219.kap.dat.old 20021219.kap.dat.new
+cmpfit 20021219.kap.fit.old 20021219.kap.fit.new
 ```
 
 The utilities compare the `fit` and `dat` files specified on the command line and report any differences.
