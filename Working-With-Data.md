@@ -1,3 +1,5 @@
+_Original Author: R. J. Barnes (JHU/APL)_
+
 ### Overview
 
 This tutorial introduces some of the basic tools for working with SuperDARN data. To understand how the toolset works, you must first know a little about how UNIX operates.
