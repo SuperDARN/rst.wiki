@@ -88,6 +88,6 @@ arrays:
 
 The remainder of this tutorial is split into two parts:
 
-Converting to netCDF
+[Converting to netCDF](https://github.com/SuperDARN/rst/wiki/Conversion-Tools-(netCDF))
 
-Converting to CDF
+[Converting to CDF](https://github.com/SuperDARN/rst/wiki/Conversion-Tools-(CDF))
