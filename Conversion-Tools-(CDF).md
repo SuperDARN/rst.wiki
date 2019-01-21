@@ -12,7 +12,7 @@ The tool `dmaptoskeleton` first analyses a `dmap` file to determine the variable
 
 Let's go through this process step by step:
 
-### dmaptoskeleton inputfile skeletontable mapfile
+### dmaptoskeleton _inputfile skeletontable mapfile_
 
 The first step is to analyse the data file using `dmaptoskeleton`:
 
@@ -323,16 +323,16 @@ cat fitacf.cdfmap
 
 The only thing to note here is that `dmap` files do not have any restrictions on the characters that can be contained in a variable name, so here the period "." in the `dmap` variable names has been converted to an underscore "_". If you look at the skeleton table the same has been done.
 
-### skeletoncdf [-cdf cdffile] skeletontable
+### skeletoncdf [-cdf _cdffile_] _skeletontable_
 
 The next step is to generate an empty CDF file using `skeletoncdf`:
 
 ```
 mv fitacf.skt.corrected fitacf.skt
-skeletoncdf -cdf 20021219.kap fitacf
+skeletoncdf -cdf 20021219.kap fitacf.skt
 ```
 
-### dmaptocdf inputfile cdfmapfile cdffile
+### dmaptocdf _inputfile cdfmapfile cdffile_
 
 The final step is to populate the CDF file using `dmaptocdf`:
 
