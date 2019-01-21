@@ -12,7 +12,7 @@ The tool `dmaptocdl` first analyses a `dmap` file to determine the size of the a
 
 Let's go through this process step by step:
 
-### dmaptocdl inputfile cdlfile mapfile
+### dmaptocdl _inputfile cdlfile mapfile_
 
 The first step is to analyse the data file using `dmaptocdl`:
 
@@ -364,7 +364,7 @@ cat fitacf.cdfmap
 
 The only thing to note here is that `dmap` files do not have any restrictions on the characters that can be contained in a variable name, so here the period "." in the `dmap` variable names has been converted to an underscore "_". If you look at the CDL file the same has been done.
 
-### ncgen [-o cdffile] cdlfile
+### ncgen [-o _cdffile_] _cdlfile_
 
 The next step is to generate an empty netCDF file using `ncgen`:
 
@@ -374,7 +374,7 @@ ncgen -o 20021219.kap.netcdf fitacf.cdl.corrected
 
 You can inspect the empty netCDF file using `ncdump`.
 
-### dmaptoncdf inputfile cdlmapfile cdffile
+### dmaptoncdf _inputfile cdlmapfile cdffile_
 
 The final step is to populate the netCDF file using `dmaptoncdf`:
 
