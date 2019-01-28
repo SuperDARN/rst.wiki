@@ -94,6 +94,13 @@ Finally, we can install RST. The following procedure works for both Linux and ma
    (Note: for users without access to IDL, modifying the `IDL_IPATH` environment variable is
    not required).
 
+   Note macOS: If using Conda, you will need to change the following environment variables
+   in .profile/base.bash:
+
+       NETFCDF_PATH = "/path/to/anaconda/include"
+       CDF_PATH = "/path/to/cdf/cdf"      <- where you installed the NASA CDF library
+       
+
 2. Load the RST environment variables.  For example, this is accomplished in linux by modifying
    the `~/.bashrc` file by adding:
 
