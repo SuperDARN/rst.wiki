@@ -41,7 +41,7 @@ Before we can install any packages, we need to install a package management envi
     port install libhdf5 libnetcdf libcurses libpng16 libx11 netpbm (10.77.03_2+x11)
 
 ### Homebrew
-All required dependencies are now conveniently located in homebrew/core, so just the following need to run:
+All required dependencies are now conveniently located in homebrew/core, so just the following need to ran:
 
 libhdf5:
 ```
