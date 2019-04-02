@@ -91,7 +91,7 @@ Follow the installation instructions on the NASA CDF library website.
     port install cdf
 
 ### Homebrew
-Do you use Homebrew? Help us finish this documentation by opening an issue!
+There is currently no formula for cdf on Homebrew, so you need to follow the installation instructions on the NASA CDF library website.
 
 ### Conda
 Do you use Conda? Help us finish this documentation by opening an issue!
