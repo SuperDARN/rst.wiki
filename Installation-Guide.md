@@ -26,6 +26,9 @@ All linux operating systems include a package management environment, so all we 
 ### OpenSUSE 42.2
     sudo zypper install gcc hdf5-devel libpng16-devel libX11-devel libXext6 libXext-devel netcdf netcdf-devel ncurses-devel zlib-devel
 
+### CentOS 6
+    sudo yum install hdf5 libpng12 libX11 libXext libXext-devel netcdf netcdf-devel ncurses-devel zlib-devel netpbm
+
 ### CentOS 7
     sudo yum install hdf5-devel libpng12-devel libX11-devel libXext libXext-devel netcdf netcdf-devel ncurses-devel zlib-devel
 
