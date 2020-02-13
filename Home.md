@@ -1,13 +1,13 @@
 ### Data Analysis Working Group
-1. [Working Group Charter](https://github.com/SuperDARN/rst/blob/DAWG-documents/Data_Analysis_WG_Charter.pdf) (PDF)
+1. [Working Group Charter](https://github.com/SuperDARN/rst/wiki/docs/Data_Analysis_WG_Charter.pdf) (PDF)
 2. [Membership]
 3. [Annual reports and meeting minutes]
 4. [Supplementary material]
 
 ### For Developers
 1. [RST Communication Guidelines](https://github.com/SuperDARN/rst/wiki/Communication-Guidelines-for-RST)
-2. [RST release guidelines](https://github.com/SuperDARN/rst/blob/DAWG-documents/RST_release_guidelines.pdf) (PDF)
-3. [Procedure for implementing major changes to the software](https://github.com/SuperDARN/rst/blob/DAWG-documents/Implementing_new_algorithms.pdf) (PDF)
+2. [RST release guidelines](https://github.com/SuperDARN/rst/wiki/docs/RST_release_guidelines.pdf) (PDF)
+3. [Procedure for implementing major changes to the software](https://github.com/SuperDARN/rst/wiki/docs/Implementing_new_algorithms.pdf) (PDF)
 
 ***
 
