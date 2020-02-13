@@ -1,4 +1,16 @@
-Welcome to the rst wiki!
+### Data Analysis Working Group
+1. [Working Group Charter]
+2. [Membership]
+3. [Annual reports and meeting minutes]
+4. [Supplementary material]
+
+### For Developers
+1. [RST Communication Guidelines](https://github.com/SuperDARN/rst/wiki/Communication-Guidelines-for-RST)
+2. RST release guidelines 
+3. Procedure for implementing major changes to the software 
+
+
+***
 
 ### Tutorials
 1. [Working With Data](https://github.com/SuperDARN/rst/wiki/Working-With-Data)
