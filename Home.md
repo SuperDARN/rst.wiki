@@ -1,7 +1,7 @@
 ### Data Analysis Working Group
 1. [Working Group Charter](https://github.com/SuperDARN/rst/wiki/docs/Data_Analysis_WG_Charter.pdf) (PDF)
 2. [Membership]
-3. [Annual reports and meeting minutes]
+3. [Annual reports](https://github.com/SuperDARN/rst/wiki/Annual-Reports)
 4. [Supplementary material]
 
 ### For Developers
