@@ -9,4 +9,4 @@
 
 
 ## Fitting code descriptions
-* []()
+* [fitacf 2.0](https://github.com/SuperDARN/rst/wiki/docs/sup_material/fitacf2_0/)
