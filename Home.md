@@ -2,7 +2,7 @@
 * [Working Group Charter](https://github.com/SuperDARN/rst/wiki/docs/Data_Analysis_WG_Charter.pdf) (PDF)
 * [Membership](https://github.com/SuperDARN/rst/wiki/Membership)
 * [Annual reports](https://github.com/SuperDARN/rst/wiki/Annual-Reports)
-* [Supplementary material]
+* [Supplementary material](https://github.com/SuperDARN/rst/wiki/Supplemental-Material)
 
 ### Software maintained by the DAWG
 
