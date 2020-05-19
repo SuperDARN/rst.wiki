@@ -1,8 +1,12 @@
-### Data Analysis Working Group
+### Data Analysis Working Group (DAWG)
 * [Working Group Charter](https://github.com/SuperDARN/rst/wiki/docs/Data_Analysis_WG_Charter.pdf) (PDF)
 * [Membership](https://github.com/SuperDARN/rst/wiki/Membership)
 * [Annual reports](https://github.com/SuperDARN/rst/wiki/Annual-Reports)
 * [Supplementary material]
+
+### Software maintained by the DAWG
+
+Latest release of RST software is found [here](https://github.com/SuperDARN/rst/releases/latest).
 
 ### For Developers
 * [RST Communication Guidelines](https://github.com/SuperDARN/rst/wiki/Communication-Guidelines-for-RST)
