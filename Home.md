@@ -1,6 +1,6 @@
 ### Data Analysis Working Group
 * [Working Group Charter](https://github.com/SuperDARN/rst/wiki/docs/Data_Analysis_WG_Charter.pdf) (PDF)
-* [Membership](https://github.com/SuperDARN/rst/wiki/Membership)
+* [Membership](https://github.com/SuperDARN/rst/wiki/Membership.md)
 * [Annual reports](https://github.com/SuperDARN/rst/wiki/Annual-Reports)
 * [Supplementary material]
 
