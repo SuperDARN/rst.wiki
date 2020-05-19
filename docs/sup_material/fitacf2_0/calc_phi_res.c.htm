@@ -1,0 +1,107 @@
+<html>
+<head>
+  <title></title>
+</head>
+<body bgcolor="#ffffff" text="#000000">
+<pre>
+<a name="line1"> 1</a> <font color="#444444">/* calc_phi_res.c
+<a name="line2"> 2</a>    ==============
+<a name="line3"> 3</a>    Author: R.J.Barnes &amp; K.Baker
+<a name="line4"> 4</a> */</font>
+<a name="line5"> 5</a> 
+<a name="line6"> 6</a> <font color="#444444">/*
+<a name="line7"> 7</a>  Copyright 2004 The Johns Hopkins University/Applied Physics Laboratory.
+<a name="line8"> 8</a>  All rights reserved.
+<a name="line9"> 9</a>  
+<a name="line10">10</a>  This material may be used, modified, or reproduced by or for the U.S.
+<a name="line11">11</a>  Government pursuant to the license rights granted under the clauses at DFARS
+<a name="line12">12</a>  252.227-7013/7014.
+<a name="line13">13</a>  
+<a name="line14">14</a>  For any other permissions, please contact the Space Department
+<a name="line15">15</a>  Program Office at JHU/APL.
+<a name="line16">16</a>  
+<a name="line17">17</a>  This Distribution and Disclaimer Statement must be included in all copies of
+<a name="line18">18</a>  &quot;Radar Software Toolkit - SuperDARN Toolkit&quot; (hereinafter &quot;the Program&quot;).
+<a name="line19">19</a>  
+<a name="line20">20</a>  The Program was developed at The Johns Hopkins University/Applied Physics
+<a name="line21">21</a>  Laboratory (JHU/APL) which is the author thereof under the &quot;work made for
+<a name="line22">22</a>  hire&quot; provisions of the copyright law.  
+<a name="line23">23</a>  
+<a name="line24">24</a>  JHU/APL assumes no obligation to provide support of any kind with regard to
+<a name="line25">25</a>  the Program.  This includes no obligation to provide assistance in using the
+<a name="line26">26</a>  Program or to provide updated versions of the Program.
+<a name="line27">27</a>  
+<a name="line28">28</a>  THE PROGRAM AND ITS DOCUMENTATION ARE PROVIDED AS IS AND WITHOUT ANY EXPRESS
+<a name="line29">29</a>  OR IMPLIED WARRANTIES WHATSOEVER.  ALL WARRANTIES INCLUDING, BUT NOT LIMITED
+<a name="line30">30</a>  TO, PERFORMANCE, MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE ARE
+<a name="line31">31</a>  HEREBY DISCLAIMED.  YOU ASSUME THE ENTIRE RISK AND LIABILITY OF USING THE
+<a name="line32">32</a>  PROGRAM TO INCLUDE USE IN COMPLIANCE WITH ANY THIRD PARTY RIGHTS.  YOU ARE
+<a name="line33">33</a>  ADVISED TO TEST THE PROGRAM THOROUGHLY BEFORE RELYING ON IT.  IN NO EVENT
+<a name="line34">34</a>  SHALL JHU/APL BE LIABLE FOR ANY DAMAGES WHATSOEVER, INCLUDING, WITHOUT
+<a name="line35">35</a>  LIMITATION, ANY LOST PROFITS, LOST SAVINGS OR OTHER INCIDENTAL OR
+<a name="line36">36</a>  CONSEQUENTIAL DAMAGES, ARISING OUT OF THE USE OR INABILITY TO USE THE
+<a name="line37">37</a>  PROGRAM.&quot;
+<a name="line38">38</a>  
+<a name="line39">39</a>  
+<a name="line40">40</a>  
+<a name="line41">41</a>  
+<a name="line42">42</a>  
+<a name="line43">43</a>  
+<a name="line44">44</a> */</font>
+<a name="line45">45</a> 
+<a name="line46">46</a> <font color="#444444">/*
+<a name="line47">47</a>  $Log: calc_phi_res.c,v $
+<a name="line48">48</a>  Revision 1.6  2004/05/04 22:54:21  barnes
+<a name="line49">49</a>  Changed math header name.
+<a name="line50">50</a> 
+<a name="line51">51</a>  Revision 1.5  2004/01/08 22:19:45  barnes
+<a name="line52">52</a>  Kile Baker's Modifications for improved velocity error and ground scatter
+<a name="line53">53</a>  determination.
+<a name="line54">54</a> 
+<a name="line55">55</a>  Revision 1.4  2003/09/13 22:39:29  barnes
+<a name="line56">56</a>  Modifications to use the new data structures.
+<a name="line57">57</a> 
+<a name="line58">58</a>  Revision 1.3  2001/06/27 20:48:31  barnes
+<a name="line59">59</a>  Added license tag
+<a name="line60">60</a> 
+<a name="line61">61</a>  Revision 1.2  2001/01/29 18:11:52  barnes
+<a name="line62">62</a>  Added Author Name
+<a name="line63">63</a> 
+<a name="line64">64</a>  Revision 1.1  1998/06/05 19:56:46  barnes
+<a name="line65">65</a>  Initial revision
+<a name="line66">66</a> 
+<a name="line67">67</a>  */</font>
+<a name="line68">68</a> 
+<a name="line69">69</a> <font color="#444444">/*
+<a name="line70">70</a>   2003/09/04 Kile Baker
+<a name="line71">71</a>   changed the return type of this function from void to int
+<a name="line72">72</a>   the function now checks to see if all the phases turned out
+<a name="line73">73</a>   to be 0.  If so, it returns -1, otherwise it returns 0.
+<a name="line74">74</a> 
+<a name="line75">75</a>   The return code of -1 indicates that you can't really do a fit
+<a name="line76">76</a>   because all the phases were exactly 0.  This can happen when
+<a name="line77">77</a>   the power is low and we are reprocessing DAT files that have lost
+<a name="line78">78</a>   some precision.
+<a name="line79">79</a> */</font>
+<a name="line80">80</a> 
+<a name="line81">81</a> <font color="0000ff"><strong>#include <font color="#008000">&lt;math.h&gt;</font></strong></font>
+<a name="line82">82</a> <font color="0000ff"><strong>#include <font color="#008000">&quot;rmath.h&quot;</font></strong></font>
+<a name="line83">83</a> 
+<a name="line84">84</a> 
+<a name="line85">85</a> 
+<a name="line86">86</a> <strong>int</strong> <font color="#2040a0">calc_phi_res</font><font color="4444FF">(</font><strong>struct</strong> <font color="#2040a0">complex</font> <font color="4444FF">*</font><font color="#2040a0">acf</font>,<strong>int</strong> <font color="4444FF">*</font><font color="#2040a0">badlag</font>,
+<a name="line87">87</a> 				  <strong>double</strong> <font color="4444FF">*</font><font color="#2040a0">phi_res</font>,<strong>int</strong> <font color="#2040a0">mplgs</font><font color="4444FF">)</font> <font color="4444FF"><strong>{</strong></font>
+<a name="line88">88</a>   <strong>int</strong> <font color="#2040a0">i</font>, <font color="#2040a0">nzc</font><font color="4444FF">;</font>
+<a name="line89">89</a>   <strong>for</strong> <font color="4444FF">(</font><font color="#2040a0">i</font><font color="4444FF">=</font><font color="#FF0000">0</font>, <font color="#2040a0">nzc</font><font color="4444FF">=</font><font color="#FF0000">0</font><font color="4444FF">;</font> <font color="#2040a0">i</font><font color="4444FF">&lt;</font> <font color="#2040a0">mplgs</font><font color="4444FF">;</font> <font color="4444FF">+</font><font color="4444FF">+</font><font color="#2040a0">i</font><font color="4444FF">)</font> <font color="4444FF"><strong>{</strong></font> 
+<a name="line90">90</a> 	<font color="#2040a0">phi_res</font><font color="4444FF">[</font><font color="#2040a0">i</font><font color="4444FF">]</font> <font color="4444FF">=</font> <font color="4444FF">(</font><font color="4444FF">(</font><font color="#2040a0">badlag</font><font color="4444FF">[</font><font color="#2040a0">i</font><font color="4444FF">]</font><font color="4444FF">)</font> ? <font color="#FF0000">0.0</font> <font color="4444FF">:</font> <font color="#2040a0">atan2</font><font color="4444FF">(</font><font color="#2040a0">acf</font><font color="4444FF">[</font><font color="#2040a0">i</font><font color="4444FF">]</font>.<font color="#2040a0">y</font>, <font color="#2040a0">acf</font><font color="4444FF">[</font><font color="#2040a0">i</font><font color="4444FF">]</font>.<font color="#2040a0">x</font><font color="4444FF">)</font><font color="4444FF">)</font><font color="4444FF">;</font>
+<a name="line91">91</a> 	<strong>if</strong> <font color="4444FF">(</font><font color="#2040a0">phi_res</font><font color="4444FF">[</font><font color="#2040a0">i</font><font color="4444FF">]</font> <font color="4444FF">!</font><font color="4444FF">=</font> <font color="#FF0000">0.0</font><font color="4444FF">)</font> <font color="#2040a0">nzc</font><font color="4444FF">+</font><font color="4444FF">+</font><font color="4444FF">;</font>
+<a name="line92">92</a>   <font color="4444FF"><strong>}</strong></font>
+<a name="line93">93</a>   <strong>if</strong> <font color="4444FF">(</font><font color="#2040a0">nzc</font> <font color="4444FF">&gt;</font> <font color="#FF0000">0</font><font color="4444FF">)</font> <strong>return</strong> <font color="#FF0000">0</font><font color="4444FF">;</font>
+<a name="line94">94</a>   <strong>else</strong> <strong>return</strong> <font color="4444FF">-</font><font color="#FF0000">1</font><font color="4444FF">;</font>
+<a name="line95">95</a> <font color="4444FF"><strong>}</strong></font>
+
+</pre>
+<hr>
+syntax highlighted by <a href="http://www.palfrader.org/code2html">Code2HTML</a>, v. 0.9.1
+</body>
+</html>

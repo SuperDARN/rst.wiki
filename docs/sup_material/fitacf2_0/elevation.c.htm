@@ -1,0 +1,159 @@
+<html>
+<head>
+  <title></title>
+</head>
+<body bgcolor="#ffffff" text="#000000">
+<pre>
+<a name="line1">  1</a> <font color="#444444">/* elevation.c
+<a name="line2">  2</a>    ===========
+<a name="line3">  3</a>    Author: R.J.Barnes &amp; K.Baker
+<a name="line4">  4</a> */</font>
+<a name="line5">  5</a> 
+<a name="line6">  6</a> <font color="#444444">/*
+<a name="line7">  7</a>  Copyright 2004 The Johns Hopkins University/Applied Physics Laboratory.
+<a name="line8">  8</a>  All rights reserved.
+<a name="line9">  9</a>  
+<a name="line10"> 10</a>  This material may be used, modified, or reproduced by or for the U.S.
+<a name="line11"> 11</a>  Government pursuant to the license rights granted under the clauses at DFARS
+<a name="line12"> 12</a>  252.227-7013/7014.
+<a name="line13"> 13</a>  
+<a name="line14"> 14</a>  For any other permissions, please contact the Space Department
+<a name="line15"> 15</a>  Program Office at JHU/APL.
+<a name="line16"> 16</a>  
+<a name="line17"> 17</a>  This Distribution and Disclaimer Statement must be included in all copies of
+<a name="line18"> 18</a>  &quot;Radar Software Toolkit - SuperDARN Toolkit&quot; (hereinafter &quot;the Program&quot;).
+<a name="line19"> 19</a>  
+<a name="line20"> 20</a>  The Program was developed at The Johns Hopkins University/Applied Physics
+<a name="line21"> 21</a>  Laboratory (JHU/APL) which is the author thereof under the &quot;work made for
+<a name="line22"> 22</a>  hire&quot; provisions of the copyright law.  
+<a name="line23"> 23</a>  
+<a name="line24"> 24</a>  JHU/APL assumes no obligation to provide support of any kind with regard to
+<a name="line25"> 25</a>  the Program.  This includes no obligation to provide assistance in using the
+<a name="line26"> 26</a>  Program or to provide updated versions of the Program.
+<a name="line27"> 27</a>  
+<a name="line28"> 28</a>  THE PROGRAM AND ITS DOCUMENTATION ARE PROVIDED AS IS AND WITHOUT ANY EXPRESS
+<a name="line29"> 29</a>  OR IMPLIED WARRANTIES WHATSOEVER.  ALL WARRANTIES INCLUDING, BUT NOT LIMITED
+<a name="line30"> 30</a>  TO, PERFORMANCE, MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE ARE
+<a name="line31"> 31</a>  HEREBY DISCLAIMED.  YOU ASSUME THE ENTIRE RISK AND LIABILITY OF USING THE
+<a name="line32"> 32</a>  PROGRAM TO INCLUDE USE IN COMPLIANCE WITH ANY THIRD PARTY RIGHTS.  YOU ARE
+<a name="line33"> 33</a>  ADVISED TO TEST THE PROGRAM THOROUGHLY BEFORE RELYING ON IT.  IN NO EVENT
+<a name="line34"> 34</a>  SHALL JHU/APL BE LIABLE FOR ANY DAMAGES WHATSOEVER, INCLUDING, WITHOUT
+<a name="line35"> 35</a>  LIMITATION, ANY LOST PROFITS, LOST SAVINGS OR OTHER INCIDENTAL OR
+<a name="line36"> 36</a>  CONSEQUENTIAL DAMAGES, ARISING OUT OF THE USE OR INABILITY TO USE THE
+<a name="line37"> 37</a>  PROGRAM.&quot;
+<a name="line38"> 38</a>  
+<a name="line39"> 39</a>  
+<a name="line40"> 40</a>  
+<a name="line41"> 41</a>  
+<a name="line42"> 42</a>  
+<a name="line43"> 43</a>  
+<a name="line44"> 44</a> */</font>
+<a name="line45"> 45</a> 
+<a name="line46"> 46</a> <font color="#444444">/*
+<a name="line47"> 47</a>  $Log: elevation.c,v $
+<a name="line48"> 48</a>  Revision 1.7  2006/03/14 18:00:39  barnes
+<a name="line49"> 49</a>  Allowed the number of beams to be varied.
+<a name="line50"> 50</a> 
+<a name="line51"> 51</a>  Revision 1.6  2004/05/04 22:54:21  barnes
+<a name="line52"> 52</a>  Changed math header name.
+<a name="line53"> 53</a> 
+<a name="line54"> 54</a>  Revision 1.5  2004/04/26 22:14:07  barnes
+<a name="line55"> 55</a>  Audit - Enforced warning &quot;all&quot;.
+<a name="line56"> 56</a> 
+<a name="line57"> 57</a>  Revision 1.4  2003/09/13 22:39:29  barnes
+<a name="line58"> 58</a>  Modifications to use the new data structures.
+<a name="line59"> 59</a> 
+<a name="line60"> 60</a>  Revision 1.3  2001/06/27 20:48:31  barnes
+<a name="line61"> 61</a>  Added license tag
+<a name="line62"> 62</a> 
+<a name="line63"> 63</a>  Revision 1.2  2001/01/29 18:11:53  barnes
+<a name="line64"> 64</a>  Added Author Name
+<a name="line65"> 65</a> 
+<a name="line66"> 66</a>  Revision 1.1  1998/06/05 19:56:46  barnes
+<a name="line67"> 67</a>  Initial revision
+<a name="line68"> 68</a> 
+<a name="line69"> 69</a>  */</font>
+<a name="line70"> 70</a> 
+<a name="line71"> 71</a> <font color="0000ff"><strong>#include <font color="#008000">&lt;math.h&gt;</font></strong></font>
+<a name="line72"> 72</a> <font color="0000ff"><strong>#include <font color="#008000">&lt;stdio.h&gt;</font></strong></font>
+<a name="line73"> 73</a> <font color="0000ff"><strong>#include <font color="#008000">&quot;fitblk.h&quot;</font></strong></font>
+<a name="line74"> 74</a> <font color="0000ff"><strong>#include <font color="#008000">&quot;rmath.h&quot;</font></strong></font>
+<a name="line75"> 75</a> 
+<a name="line76"> 76</a> <strong>double</strong> <font color="#2040a0">elevation</font><font color="4444FF">(</font><strong>struct</strong> <font color="#2040a0">FitPrm</font> <font color="4444FF">*</font><font color="#2040a0">prm</font>,<strong>double</strong> <font color="#2040a0">range</font>,<strong>double</strong> <font color="#2040a0">phi0</font><font color="4444FF">)</font> <font color="4444FF"><strong>{</strong></font>
+<a name="line77"> 77</a>  
+<a name="line78"> 78</a>   <strong>double</strong> <font color="#2040a0">k</font><font color="4444FF">;</font>          <font color="#444444">/* wave number; 1/m */</font>
+<a name="line79"> 79</a>   <strong>double</strong> <font color="#2040a0">phi</font><font color="4444FF">;</font>        <font color="#444444">/* beam direction off boresight; rad */</font>
+<a name="line80"> 80</a>   <strong>double</strong> <font color="#2040a0">c_phi</font><font color="4444FF">;</font>      <font color="#444444">/* cosine of phi                     */</font>
+<a name="line81"> 81</a>   <strong>double</strong> <font color="#2040a0">dchi_cable</font><font color="4444FF">;</font> <font color="#444444">/* phase shift caused by cables; rad */</font>
+<a name="line82"> 82</a>   <strong>double</strong> <font color="#2040a0">chi_max</font><font color="4444FF">;</font>    <font color="#444444">/* maximum phase shift possible; rad */</font>
+<a name="line83"> 83</a>   <strong>double</strong> <font color="#2040a0">phi_temp</font><font color="4444FF">;</font>   <font color="#444444">/* actual phase angle + cable;   rad */</font>
+<a name="line84"> 84</a>   <strong>double</strong> <font color="#2040a0">psi</font><font color="4444FF">;</font>        <font color="#444444">/* actual phase angle - cable;   rad */</font>
+<a name="line85"> 85</a>   <strong>double</strong> <font color="#2040a0">theta</font><font color="4444FF">;</font>      <font color="#444444">/* angle of arrival for horizontal antennas; rad */</font>
+<a name="line86"> 86</a>   <strong>double</strong> <font color="#2040a0">offset</font><font color="4444FF">=</font><font color="#FF0000">7.5</font><font color="4444FF">;</font> <font color="#444444">/* offset in beam widths to the edge of the array */</font>
+<a name="line87"> 87</a>   <strong>static</strong> <strong>double</strong> <font color="#2040a0">antenna_separation</font><font color="4444FF">=</font> <font color="#FF0000">0.0</font><font color="4444FF">;</font> <font color="#444444">/* m */</font>
+<a name="line88"> 88</a>   <strong>static</strong> <strong>double</strong> <font color="#2040a0">elev_corr</font><font color="4444FF">=</font> <font color="#FF0000">0.0</font><font color="4444FF">;</font>
+<a name="line89"> 89</a>   <font color="#444444">/* elevation angle correction, if antennas are at different heights; rad */</font>
+<a name="line90"> 90</a>   <strong>static</strong> <strong>double</strong> <font color="#2040a0">phi_sign</font><font color="4444FF">=</font> <font color="#FF0000">0</font><font color="4444FF">;</font>
+<a name="line91"> 91</a>   <font color="#444444">/* +1 if interferometer antenna is in front of main antenna, -1 otherwise*/</font>
+<a name="line92"> 92</a> 
+<a name="line93"> 93</a>   <font color="#444444">/* calculate the values that don't change if this hasn't already been done. */</font>
+<a name="line94"> 94</a> 
+<a name="line95"> 95</a>   <strong>if</strong> <font color="4444FF">(</font><font color="#2040a0">antenna_separation</font> <font color="4444FF">=</font><font color="4444FF">=</font> <font color="#FF0000">0.0</font><font color="4444FF">)</font> <font color="4444FF"><strong>{</strong></font>
+<a name="line96"> 96</a>     <font color="#2040a0">antenna_separation</font><font color="4444FF">=</font> <font color="#2040a0">sqrt</font><font color="4444FF">(</font><font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">interfer</font><font color="4444FF">[</font><font color="#FF0000">1</font><font color="4444FF">]</font><font color="4444FF">*</font><font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">interfer</font><font color="4444FF">[</font><font color="#FF0000">1</font><font color="4444FF">]</font> <font color="4444FF">+</font> 
+<a name="line97"> 97</a> 			                 <font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">interfer</font><font color="4444FF">[</font><font color="#FF0000">0</font><font color="4444FF">]</font><font color="4444FF">*</font><font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">interfer</font><font color="4444FF">[</font><font color="#FF0000">0</font><font color="4444FF">]</font> <font color="4444FF">+</font>
+<a name="line98"> 98</a> 	                         <font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">interfer</font><font color="4444FF">[</font><font color="#FF0000">2</font><font color="4444FF">]</font><font color="4444FF">*</font><font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">interfer</font><font color="4444FF">[</font><font color="#FF0000">2</font><font color="4444FF">]</font><font color="4444FF">)</font><font color="4444FF">;</font>
+<a name="line99"> 99</a>     <font color="#2040a0">elev_corr</font><font color="4444FF">=</font> <font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">phidiff</font><font color="4444FF">*</font> <font color="#2040a0">asin</font><font color="4444FF">(</font> <font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">interfer</font><font color="4444FF">[</font><font color="#FF0000">2</font><font color="4444FF">]</font>/ <font color="#2040a0">antenna_separation</font><font color="4444FF">)</font><font color="4444FF">;</font>
+<a name="line100">100</a>     <strong>if</strong> <font color="4444FF">(</font><font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">interfer</font><font color="4444FF">[</font><font color="#FF0000">1</font><font color="4444FF">]</font> <font color="4444FF">&gt;</font> <font color="#FF0000">0.0</font><font color="4444FF">)</font> <font color="#444444">/* interferometer in front of main antenna */</font>
+<a name="line101">101</a>       <font color="#2040a0">phi_sign</font><font color="4444FF">=</font> <font color="#FF0000">1.0</font><font color="4444FF">;</font>
+<a name="line102">102</a>     <strong>else</strong> <font color="4444FF"><strong>{</strong></font>                           <font color="#444444">/* interferometer behind main antenna */</font>
+<a name="line103">103</a>       <font color="#2040a0">phi_sign</font><font color="4444FF">=</font> <font color="4444FF">-</font><font color="#FF0000">1.0</font><font color="4444FF">;</font>
+<a name="line104">104</a>       <font color="#2040a0">elev_corr</font><font color="4444FF">=</font> <font color="4444FF">-</font><font color="#2040a0">elev_corr</font><font color="4444FF">;</font>
+<a name="line105">105</a>     <font color="4444FF"><strong>}</strong></font>
+<a name="line106">106</a>   <font color="4444FF"><strong>}</strong></font>
+<a name="line107">107</a>   <font color="#2040a0">offset</font><font color="4444FF">=</font><font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">maxbeam</font>/<font color="#FF0000">2.0</font><font color="4444FF">-</font><font color="#FF0000">0.5</font><font color="4444FF">;</font>
+<a name="line108">108</a>   <font color="#2040a0">phi</font><font color="4444FF">=</font> <font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">bmsep</font><font color="4444FF">*</font><font color="4444FF">(</font><font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">bmnum</font> <font color="4444FF">-</font> <font color="#2040a0">offset</font><font color="4444FF">)</font><font color="4444FF">*</font> <font color="#2040a0">PI</font>/ <font color="#FF0000">180.0</font><font color="4444FF">;</font>
+<a name="line109">109</a>   <font color="#2040a0">c_phi</font><font color="4444FF">=</font> <font color="#2040a0">cos</font><font color="4444FF">(</font> <font color="#2040a0">phi</font><font color="4444FF">)</font><font color="4444FF">;</font>
+<a name="line110">110</a>   <font color="#2040a0">k</font><font color="4444FF">=</font> <font color="#FF0000">2</font> <font color="4444FF">*</font> <font color="#2040a0">PI</font> <font color="4444FF">*</font> <font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">tfreq</font> <font color="4444FF">*</font> <font color="#FF0000">1000.0</font>/<font color="#2040a0">C</font><font color="4444FF">;</font>
+<a name="line111">111</a> 
+<a name="line112">112</a>   <font color="#444444">/* the phase difference phi0 is between -pi and +pi and gets positive,  */</font>
+<a name="line113">113</a>   <font color="#444444">/* if the signal from the interferometer antenna arrives earlier at the */</font>
+<a name="line114">114</a>   <font color="#444444">/* receiver than the signal from the main antenna. */</font>
+<a name="line115">115</a>   <font color="#444444">/* If the cable to the interferometer is shorter than the one to */</font>
+<a name="line116">116</a>   <font color="#444444">/* the main antenna, than the signal from the interferometer     */</font>
+<a name="line117">117</a>   <font color="#444444">/* antenna arrives earlier. tdiff &lt; 0  --&gt; dchi_cable &gt; 0        */</font>
+<a name="line118">118</a> 
+<a name="line119">119</a>   <font color="#2040a0">dchi_cable</font><font color="4444FF">=</font> <font color="4444FF">-</font> <font color="#FF0000">2</font><font color="4444FF">*</font> <font color="#2040a0">PI</font> <font color="4444FF">*</font> <font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">tfreq</font> <font color="4444FF">*</font> <font color="#FF0000">1000.0</font> <font color="4444FF">*</font> <font color="#2040a0">prm</font><font color="4444FF">-</font><font color="4444FF">&gt;</font><font color="#2040a0">tdiff</font> <font color="4444FF">*</font> <font color="#FF0000">1.0e-6</font><font color="4444FF">;</font>
+<a name="line120">120</a> 
+<a name="line121">121</a>   <font color="#444444">/* If the interferometer antenna is in front of the main antenna */</font>
+<a name="line122">122</a>   <font color="#444444">/* then lower elevation angles correspond to earlier arrival     */</font>
+<a name="line123">123</a>   <font color="#444444">/* and greater phase difference. */</font>    
+<a name="line124">124</a>   <font color="#444444">/* If the interferometer antenna is behind of the main antenna   */</font>
+<a name="line125">125</a>   <font color="#444444">/* then lower elevation angles correspond to later arrival       */</font>
+<a name="line126">126</a>   <font color="#444444">/* and smaller phase difference */</font>    
+<a name="line127">127</a> 
+<a name="line128">128</a>   <font color="#2040a0">chi_max</font><font color="4444FF">=</font> <font color="#2040a0">phi_sign</font><font color="4444FF">*</font> <font color="#2040a0">k</font><font color="4444FF">*</font> <font color="#2040a0">antenna_separation</font><font color="4444FF">*</font> <font color="#2040a0">c_phi</font> <font color="4444FF">+</font> <font color="#2040a0">dchi_cable</font><font color="4444FF">;</font>
+<a name="line129">129</a> 
+<a name="line130">130</a>   <font color="#444444">/* change phi0 by multiples of twopi, until it is in the range   */</font>
+<a name="line131">131</a>   <font color="#444444">/* (chi_max - twopi) to chi_max (interferometer in front)        */</font>
+<a name="line132">132</a>   <font color="#444444">/* or chi_max to (chi_max + twopi) (interferometer in the back)  */</font>
+<a name="line133">133</a> 
+<a name="line134">134</a>   <font color="#2040a0">phi_temp</font><font color="4444FF">=</font> <font color="#2040a0">phi0</font> <font color="4444FF">+</font> <font color="#FF0000">2</font><font color="4444FF">*</font><font color="#2040a0">PI</font><font color="4444FF">*</font> <font color="#2040a0">floor</font><font color="4444FF">(</font> <font color="4444FF">(</font><font color="#2040a0">chi_max</font> <font color="4444FF">-</font> <font color="#2040a0">phi0</font><font color="4444FF">)</font>/ <font color="4444FF">(</font><font color="#FF0000">2</font><font color="4444FF">*</font><font color="#2040a0">PI</font><font color="4444FF">)</font><font color="4444FF">)</font><font color="4444FF">;</font>
+<a name="line135">135</a>   <strong>if</strong> <font color="4444FF">(</font><font color="#2040a0">phi_sign</font> <font color="4444FF">&lt;</font> <font color="#FF0000">0.0</font><font color="4444FF">)</font> <font color="#2040a0">phi_temp</font><font color="4444FF">=</font> <font color="#2040a0">phi_temp</font> <font color="4444FF">+</font> <font color="4444FF">(</font><font color="#FF0000">2</font><font color="4444FF">*</font><font color="#2040a0">PI</font><font color="4444FF">)</font><font color="4444FF">;</font>
+<a name="line136">136</a> 
+<a name="line137">137</a>   <font color="#444444">/* subtract the cable effect */</font>
+<a name="line138">138</a>   <font color="#2040a0">psi</font><font color="4444FF">=</font> <font color="#2040a0">phi_temp</font> <font color="4444FF">-</font> <font color="#2040a0">dchi_cable</font><font color="4444FF">;</font>
+<a name="line139">139</a>   <font color="#2040a0">theta</font><font color="4444FF">=</font> <font color="#2040a0">psi</font>/ <font color="4444FF">(</font><font color="#2040a0">k</font><font color="4444FF">*</font> <font color="#2040a0">antenna_separation</font><font color="4444FF">)</font><font color="4444FF">;</font>
+<a name="line140">140</a>   <font color="#2040a0">theta</font><font color="4444FF">=</font> <font color="4444FF">(</font><font color="#2040a0">c_phi</font><font color="4444FF">*</font> <font color="#2040a0">c_phi</font> <font color="4444FF">-</font> <font color="#2040a0">theta</font><font color="4444FF">*</font> <font color="#2040a0">theta</font><font color="4444FF">)</font><font color="4444FF">;</font>
+<a name="line141">141</a>   <font color="#444444">/* set elevation angle to 0 for out of range values */</font>
+<a name="line142">142</a> 
+<a name="line143">143</a>   <strong>if</strong> <font color="4444FF">(</font> <font color="4444FF">(</font><font color="#2040a0">theta</font> <font color="4444FF">&lt;</font> <font color="#FF0000">0.0</font><font color="4444FF">)</font> <font color="4444FF">|</font><font color="4444FF">|</font> <font color="4444FF">(</font><font color="#2040a0">fabs</font><font color="4444FF">(</font> <font color="#2040a0">theta</font><font color="4444FF">)</font> <font color="4444FF">&gt;</font> <font color="#FF0000">1.0</font><font color="4444FF">)</font> <font color="4444FF">)</font> <font color="#2040a0">theta</font><font color="4444FF">=</font> <font color="4444FF">-</font> <font color="#2040a0">elev_corr</font><font color="4444FF">;</font>
+<a name="line144">144</a>   <strong>else</strong> <font color="#2040a0">theta</font><font color="4444FF">=</font> <font color="#2040a0">asin</font><font color="4444FF">(</font> <font color="#2040a0">sqrt</font><font color="4444FF">(</font> <font color="#2040a0">theta</font><font color="4444FF">)</font><font color="4444FF">)</font><font color="4444FF">;</font>
+<a name="line145">145</a> 
+<a name="line146">146</a>   <strong>return</strong> <font color="#FF0000">180.0</font><font color="4444FF">*</font> <font color="4444FF">(</font><font color="#2040a0">theta</font> <font color="4444FF">+</font> <font color="#2040a0">elev_corr</font><font color="4444FF">)</font>/ <font color="#2040a0">PI</font><font color="4444FF">;</font> <font color="#444444">/* in degree */</font>
+<a name="line147">147</a> <font color="4444FF"><strong>}</strong></font>
+
+</pre>
+<hr>
+syntax highlighted by <a href="http://www.palfrader.org/code2html">Code2HTML</a>, v. 0.9.1
+</body>
+</html>
