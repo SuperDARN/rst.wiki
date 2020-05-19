@@ -8,5 +8,5 @@
 * [FIT data format](https://github.com/SuperDARN/rst/wiki/docs/sup_material/fit_data_format.pdf)
 
 
-## Fitting code descriptions
-* [fitacf 2.0](https://github.com/SuperDARN/rst/wiki/docs/sup_material/fitacf2_0/)
+## Fitting Code Descriptions
+* [fitacf 2.0 code](https://github.com/SuperDARN/rst/wiki/docs/sup_material/fitacf.2.0.tar)
