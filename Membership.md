@@ -1,13 +1,13 @@
 
-= Current Data Analysis Working Group (DAWG) Members: =
+# Current Data Analysis Working Group (DAWG) Members:
 
 
-== Co-Chairs ==
-:Emma Bland (@ecbland)
-:Kevin Sterne (@ksterne)
-== Members ==
-:Daniel Billett (@billetd)
-:Angeline Burrell (@aburrell)
+## Co-Chairs
+* Emma Bland (@ecbland)
+* Kevin Sterne (@ksterne)
+## Members
+* Daniel Billett (@billetd)
+* Angeline Burrell (@aburrell)
         |Keith Kotyk (@kkotyk)
         |Pasha Ponomarenko (@pasha-ponomarenko) (and chair emeritus)
         |Ashton Reimer (@asreimer)
