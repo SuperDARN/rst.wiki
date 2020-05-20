@@ -6,7 +6,7 @@
 
 ### Software maintained by the DAWG
 
-Latest release of RST software is found [here](https://github.com/SuperDARN/rst/releases/latest).
+Latest release of RST software is found [here](https://api.github.com/repos/superdarn/rst/tarball/master).
 
 ### For Developers
 * [RST Communication Guidelines](https://github.com/SuperDARN/rst/wiki/Communication-Guidelines-for-RST)
