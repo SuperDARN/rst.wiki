@@ -2,6 +2,8 @@
 
 # Additional materials and resources for the DAWG
 
+## RST readthedocs
+[Includes installation guide, RST Tutorials, and SuperDARN data formats (coming soon)](https://radar-software-toolkit-rst.readthedocs.io/en/latest/)
 
 
 ## Data Format Documentation
