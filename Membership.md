@@ -13,7 +13,7 @@
 * Ashton Reimer (@asreimer)
 * Marina Schmidt (@mts299)
 * Evan Thomas (@egthomas)
-* Theresia-Maria Walach (@mtwalach)
+* Maria-Theresia Walach (@mtwalach)
 ## Observers:
 * Dieter Andre ()
 * Mike Ruohoniemi (@mikeruo)
