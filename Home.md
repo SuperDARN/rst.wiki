@@ -1,3 +1,8 @@
+Welcome to the RST Wiki!
+
+There is a lot of useful information including install instructions at: [https://radar-software-toolkit-rst.readthedocs.io/en/lastest/](https://radar-software-toolkit-rst.readthedocs.io/en/lastest/). Information contained here relates more for developers and older tutorials for users.
+
+
 ### For RST Developers
 * [RST Communication Guidelines](https://github.com/SuperDARN/rst/wiki/Communication-Guidelines-for-RST)
 * [RST release guidelines](https://github.com/SuperDARN/rst/wiki/docs/RST_release_guidelines.pdf) (PDF)
