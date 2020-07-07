@@ -1,6 +1,6 @@
 Welcome to the RST Wiki!
 
-There is a lot of useful information including install instructions at: [https://radar-software-toolkit-rst.readthedocs.io/en/lastest/](https://radar-software-toolkit-rst.readthedocs.io/en/lastest/). Information contained here relates more for developers and older tutorials for users.
+There is a lot of useful information including install instructions at: [https://radar-software-toolkit-rst.readthedocs.io/en/latest/](https://radar-software-toolkit-rst.readthedocs.io/en/latest/). Information contained here relates more for developers and older tutorials for users.
 
 
 ### For RST Developers
