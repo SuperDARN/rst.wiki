@@ -19,7 +19,7 @@ There is a lot of useful information including install instructions at: [https:/
 
 ***
 
-### Historical Version Log
+### Historical Version Log for RST
 
 - 3.3   -  Final bug fixes and updates of the 3.x series (Aug 2011)
 - 3.2   -  First release with DLM support (Nov 2010)
